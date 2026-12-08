@@ -18,13 +18,13 @@
  */
 
 #include "IconLoader.h"
+#include "ThemedIconEngine.h"
 
 namespace kImageAnnotator {
 
 QIcon IconLoader::load(const QString &name)
 {
-	auto type = getThemePrefix();
-	return QIcon(QLatin1String(":/icons/") + type + name);
+	return QIcon(new ThemedIconEngine(name));
 }
 
 QPixmap IconLoader::loadAsPixmap(const QString &name)
